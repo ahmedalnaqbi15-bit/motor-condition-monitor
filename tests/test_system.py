@@ -116,6 +116,7 @@ def test_t36_one_week_in_under_two_seconds(config, make_readings):
 def test_t37_analysis_in_two_menu_choices(run_menu, tmp_path):
     """T37 system: choose a file, then analyse it (R7, N2)."""
     _, output = run_menu("1", "1", "5", "0")
+    assert "Enter 5 to analyse" in output
     assert "Motor M02: ALARM" in output
     assert (tmp_path / "reports" / "summary.txt").exists()
 
@@ -126,7 +127,7 @@ def test_t37_analysis_in_two_menu_choices(run_menu, tmp_path):
     (("1", "99", "0"), "Files not changed"),
     (("3", "temperature", "hot", "0"), "is not a number"),
     (("3", "temperature", "90", "80", "0"), "below the alarm limit"),
-    (("3", "pressure", "1", "2", "0"), "unknown sensor"),
+    (("3", "pressure", "0"), "unknown sensor"),
     (("1", str(DATA / "invalid" / "missing_column.csv"), "5", "0"), "no column"),
     (("1", str(DATA / "invalid" / "empty.csv"), "5", "0"), "is empty"),
 ])

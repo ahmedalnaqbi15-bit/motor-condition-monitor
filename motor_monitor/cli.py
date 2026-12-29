@@ -80,6 +80,7 @@ class Menu:
                 print(f"'{part}' is not a listed number or a file. Files not changed.")
                 return
         self.files = chosen
+        print("Files chosen. Enter 5 to analyse them.")
 
     def show_limits(self):
         """Print the limits in use."""
@@ -93,6 +94,8 @@ class Menu:
     def change_limit(self):
         """Ask for new limits for one sensor."""
         name = input(f"Sensor ({', '.join(self.config.limits)}): ").strip().lower()
+        if name not in self.config.limits:
+            raise ConfigError(f"unknown sensor: {name}")
         self.config.set_limit(name, ask_number("Warning above: "),
                               ask_number("Alarm above: "))
         print("Limit changed.")

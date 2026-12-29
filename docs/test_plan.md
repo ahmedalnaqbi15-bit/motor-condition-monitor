@@ -48,7 +48,7 @@ with Python 3.10, 3.12 and 3.13.
 | T34 | N5 | system | N | line 1 sample | file bytes unchanged | pass | pass |
 | T35 | R5 | system | N | line 1 sample | alarm and cleaning entries in log | pass | pass |
 | T36 | N1 | performance | N | 10,080 rows | under 2 seconds | pass | pass |
-| T37 | R7, N2 | system | N | menu choices 1, 5 | summary shown, reports written | pass | pass |
+| T37 | R7, N2 | system | N | menu choices 1, 5 | next step named, summary shown, reports written | pass | pass |
 | T38 | R7, R10, R11 | system | E | eight wrong menu inputs | message, menu continues | pass | pass |
 | T39 | R4, R7 | system | N | M01 limits lowered to 40/50 °C | M01 becomes Alarm | pass | pass |
 | T40 | R9, R10 | system | N | change, save, load limits | values kept | pass | pass |
@@ -69,12 +69,28 @@ with Python 3.10, 3.12 and 3.13.
 
 ## Beta test
 
-A classmate acts as the technician and does these tasks without help. Record the
-time, wrong menu choices and comments.
+The tester acts as the technician and does these tasks. Record wrong menu choices and
+comments.
 
 1. Find out which motors on line 1 need attention.
 2. Open the chart of the motor with the highest vibration.
 3. Lower the temperature alarm limit to 75 °C and repeat the analysis.
 4. Choose a file from `data/invalid` and explain what the message means.
 
-Result: not carried out yet.
+Tester: Mohammed, 29 December 2026.
+
+First trial. Menu choices: 2, 1 (file 1), 1 (file 2), 0. The tester did not see that
+choice 5 starts the analysis and reported that the program did not work. No task was
+completed. Change: the program now shows "Files chosen. Enter 5 to analyse them." (T37).
+
+Second trial, after this change. The tester had received a list of the inputs before it.
+
+| Task | Result |
+|------|--------|
+| 1 | completed with choices 1, 1, 5: M02 and M03 ALARM, M04 WARNING |
+| 2 | charts written; it was not recorded whether one was opened |
+| 3 | not completed: 70 was typed as the sensor name, message "unknown sensor: 70" |
+| 4 | not completed: 5 was typed as the file, message "not a listed number or a file" |
+
+Change: an unknown sensor name is now rejected before the limits are asked for (T38).
+Still open: the program accepted a rated current for motor "55", which does not exist.
