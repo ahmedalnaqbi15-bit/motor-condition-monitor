@@ -33,3 +33,4 @@ was a separate step. The cause of each defect is described in `docs/test_plan.md
 | 24 | Add design diagrams, test plan and defect list |
 | 25 | Repeat the tests on Linux and on Python 3.10 and 3.14 (N4) |
 | 26 | Update the versions used by the CI workflow and add this change log |
+| 27 | Add the project folder to the pytest path, so that the CI workflow finds the package (N4) |

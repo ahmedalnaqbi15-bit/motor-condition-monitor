@@ -8,7 +8,7 @@ tests), run 3 = `run3_final.txt` (all tests after the corrections).
 
 The logs were made on Windows with Python 3.13. On 29 December 2026 all tests were
 repeated for N4 and passed on Windows with Python 3.10 and 3.14 and on Ubuntu 24.04
-with Python 3.12.
+with Python 3.10, 3.12 and 3.13.
 
 | ID | Req. | Level | Type | Test data | Expected result | First result | Run 3 |
 |----|------|-------|------|-----------|-----------------|--------------|-------|
