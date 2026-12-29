@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- venv\Scripts\python.exe
+rootdir: motor-condition-monitor
+plugins: platformdirs-4.16.0, cov-7.1.0
+collecting ... collected 59 items
+
+tests/test_analyser.py::test_t15_statistics_match_hand_calculation PASSED [  1%]
+tests/test_analyser.py::test_t16_statistics_of_one_reading PASSED        [  3%]
+tests/test_analyser.py::test_t17_status_at_the_limits[60.0-0] PASSED     [  5%]
+tests/test_analyser.py::test_t17_status_at_the_limits[70.0-0] PASSED     [  6%]
+tests/test_analyser.py::test_t17_status_at_the_limits[70.1-1] FAILED     [  8%]
+tests/test_analyser.py::test_t17_status_at_the_limits[80.0-1] FAILED     [ 10%]
+tests/test_analyser.py::test_t17_status_at_the_limits[80.1-2] FAILED     [ 11%]
+tests/test_analyser.py::test_t18_consecutive_readings[1-1] PASSED        [ 13%]
+tests/test_analyser.py::test_t18_consecutive_readings[2-1] PASSED        [ 15%]
+tests/test_analyser.py::test_t18_consecutive_readings[3-2] PASSED        [ 16%]
+tests/test_analyser.py::test_t19_alarm_at_the_end_of_the_file FAILED     [ 18%]
+tests/test_analyser.py::test_t20_event_details PASSED                    [ 20%]
+tests/test_analyser.py::test_t21_sensor_without_data_is_not_normal FAILED [ 22%]
+tests/test_analyser.py::test_t22_time_to_alarm PASSED                    [ 23%]
+tests/test_analyser.py::test_t23_no_estimate[values0] PASSED             [ 25%]
+tests/test_analyser.py::test_t23_no_estimate[values1] PASSED             [ 27%]
+tests/test_analyser.py::test_t23_no_estimate[values2] PASSED             [ 28%]
+tests/test_analyser.py::test_t23_no_estimate[values3] PASSED             [ 30%]
+tests/test_analyser.py::test_t23_no_estimate[values4] PASSED             [ 32%]
+tests/test_cleaner.py::test_t08_good_data_is_unchanged PASSED            [ 33%]
+tests/test_cleaner.py::test_t09_duplicate_time_stamps PASSED             [ 35%]
+tests/test_cleaner.py::test_t10_possible_range[-20.0-0] PASSED           [ 37%]
+tests/test_cleaner.py::test_t10_possible_range[200.0-0] PASSED           [ 38%]
+tests/test_cleaner.py::test_t10_possible_range[-20.1-1] PASSED           [ 40%]
+tests/test_cleaner.py::test_t10_possible_range[200.1-1] PASSED           [ 42%]
+tests/test_cleaner.py::test_t10_possible_range[-999.0-1] PASSED          [ 44%]
+tests/test_cleaner.py::test_t11_short_gap_is_interpolated PASSED         [ 45%]
+tests/test_cleaner.py::test_t12_gap_limit[5-5] PASSED                    [ 47%]
+tests/test_cleaner.py::test_t12_gap_limit[6-0] PASSED                    [ 49%]
+tests/test_cleaner.py::test_t13_gaps_at_the_ends_stay_empty PASSED       [ 50%]
+tests/test_cleaner.py::test_t14_rows_out_of_order FAILED                 [ 52%]
+tests/test_config.py::test_t24_limits_survive_save_and_load PASSED       [ 54%]
+tests/test_config.py::test_t25_invalid_limits[80.0-80.0] PASSED          [ 55%]
+tests/test_config.py::test_t25_invalid_limits[90.0-80.0] PASSED          [ 57%]
+tests/test_config.py::test_t25_invalid_limits[0-80.0] PASSED             [ 59%]
+tests/test_config.py::test_t25_invalid_limits[-5.0-80.0] PASSED          [ 61%]
+tests/test_config.py::test_t25_invalid_limits[nan-80.0] PASSED           [ 62%]
+tests/test_config.py::test_t25_invalid_limits[70.0-inf] PASSED           [ 64%]
+tests/test_config.py::test_t25_invalid_limits[70-80.0] PASSED            [ 66%]
+tests/test_config.py::test_t25_invalid_limits[True-80.0] PASSED          [ 67%]
+tests/test_config.py::test_t26_rated_current_belongs_to_one_motor PASSED [ 69%]
+tests/test_config.py::test_t27_invalid_file[not json] PASSED             [ 71%]
+tests/test_config.py::test_t27_invalid_file[[]] PASSED                   [ 72%]
+tests/test_config.py::test_t27_invalid_file[{"limits": {"temperature": {"warning": 70}}}] PASSED [ 74%]
+tests/test_config.py::test_t27_invalid_file[{"limits": {"pressure": {"warning": 1, "alarm": 2}}}] PASSED [ 76%]
+tests/test_config.py::test_t27_invalid_file[{"min_consecutive": 0}] PASSED [ 77%]
+tests/test_config.py::test_t27_invalid_file[{"rated_currents": {"M06": "twelve"}}] PASSED [ 79%]
+tests/test_config.py::test_t28_missing_file PASSED                       [ 81%]
+tests/test_reader.py::test_t01_reads_two_motors PASSED                   [ 83%]
+tests/test_reader.py::test_t02_missing_file PASSED                       [ 84%]
+tests/test_reader.py::test_t03_missing_column PASSED                     [ 86%]
+tests/test_reader.py::test_t04_file_without_data[] PASSED                [ 88%]
+tests/test_reader.py::test_t04_file_without_data[timestamp,motor_id,temperature_c,vibration_mm_s,current_a\n] PASSED [ 89%]
+tests/test_reader.py::test_t05_bad_rows_are_skipped PASSED               [ 91%]
+tests/test_reader.py::test_t06_binary_file PASSED                        [ 93%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[] PASSED       [ 94%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[ERR] PASSED    [ 96%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[nan] FAILED    [ 98%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[inf] FAILED    [100%]
+
+=========================== short test summary info ===========================
+FAILED tests/test_analyser.py::test_t17_status_at_the_limits[70.1-1] - Assert...
+FAILED tests/test_analyser.py::test_t17_status_at_the_limits[80.0-1] - Assert...
+FAILED tests/test_analyser.py::test_t17_status_at_the_limits[80.1-2] - Assert...
+FAILED tests/test_analyser.py::test_t19_alarm_at_the_end_of_the_file - Assert...
+FAILED tests/test_analyser.py::test_t21_sensor_without_data_is_not_normal - a...
+FAILED tests/test_cleaner.py::test_t14_rows_out_of_order - AssertionError: as...
+FAILED tests/test_reader.py::test_t07_text_that_is_not_a_reading[nan] - asser...
+FAILED tests/test_reader.py::test_t07_text_that_is_not_a_reading[inf] - asser...
+======================== 8 failed, 51 passed in 0.43s =========================

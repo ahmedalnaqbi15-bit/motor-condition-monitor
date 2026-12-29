@@ -1,0 +1,23 @@
+classDiagram
+    direction TB
+    class Sensor {
+        <<abstract>>
+        +name
+        +column
+        +unit
+        +valid_range*
+        +parse(text) float
+        +is_impossible(value) bool
+    }
+    class TemperatureSensor {
+        +valid_range: -20 to 200 °C
+    }
+    class VibrationSensor {
+        +valid_range: 0 to 50 mm/s
+    }
+    class CurrentSensor {
+        +valid_range: 0 to 100 A
+    }
+    Sensor <|-- TemperatureSensor
+    Sensor <|-- VibrationSensor
+    Sensor <|-- CurrentSensor

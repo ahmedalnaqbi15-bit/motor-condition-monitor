@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor T as Technician
+    participant M as Menu
+    participant C as ConditionMonitor
+    participant R as CsvReader
+    participant D as DataCleaner
+    participant A as analyser
+    participant W as ReportWriter
+    T->>M: 1 choose files
+    T->>M: 5 analyse
+    M->>C: analyse_files(paths)
+    loop each file
+        C->>R: read(path)
+        alt file is usable
+            R-->>C: readings by motor
+        else file problem
+            R-->>M: DataFileError
+            M-->>T: message, back to menu
+        end
+    end
+    loop each motor
+        C->>D: clean(readings)
+        D-->>C: readings, summary
+        loop each sensor
+            C->>A: analyse_sensor()
+            A-->>C: SensorResult
+        end
+    end
+    C-->>M: results, worst first
+    M->>W: write(results, config)
+    W-->>M: files written
+    M-->>T: summary on screen

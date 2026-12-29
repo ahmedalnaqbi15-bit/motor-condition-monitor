@@ -1,0 +1,110 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- venv\Scripts\python.exe
+rootdir: motor-condition-monitor
+configfile: setup.cfg
+testpaths: tests
+plugins: platformdirs-4.16.0, cov-7.1.0
+collecting ... collected 81 items
+
+tests/test_analyser.py::test_t15_statistics_match_hand_calculation PASSED [  1%]
+tests/test_analyser.py::test_t16_statistics_of_one_reading PASSED        [  2%]
+tests/test_analyser.py::test_t17_status_at_the_limits[60.0-0] PASSED     [  3%]
+tests/test_analyser.py::test_t17_status_at_the_limits[70.0-0] PASSED     [  4%]
+tests/test_analyser.py::test_t17_status_at_the_limits[70.1-1] PASSED     [  6%]
+tests/test_analyser.py::test_t17_status_at_the_limits[80.0-1] PASSED     [  7%]
+tests/test_analyser.py::test_t17_status_at_the_limits[80.1-2] PASSED     [  8%]
+tests/test_analyser.py::test_t18_consecutive_readings[1-1] PASSED        [  9%]
+tests/test_analyser.py::test_t18_consecutive_readings[2-1] PASSED        [ 11%]
+tests/test_analyser.py::test_t18_consecutive_readings[3-2] PASSED        [ 12%]
+tests/test_analyser.py::test_t19_alarm_at_the_end_of_the_file PASSED     [ 13%]
+tests/test_analyser.py::test_t20_event_details PASSED                    [ 14%]
+tests/test_analyser.py::test_t21_sensor_without_data_is_not_normal PASSED [ 16%]
+tests/test_analyser.py::test_t22_time_to_alarm PASSED                    [ 17%]
+tests/test_analyser.py::test_t23_no_estimate[values0] PASSED             [ 18%]
+tests/test_analyser.py::test_t23_no_estimate[values1] PASSED             [ 19%]
+tests/test_analyser.py::test_t23_no_estimate[values2] PASSED             [ 20%]
+tests/test_analyser.py::test_t23_no_estimate[values3] PASSED             [ 22%]
+tests/test_analyser.py::test_t23_no_estimate[values4] PASSED             [ 23%]
+tests/test_cleaner.py::test_t08_good_data_is_unchanged PASSED            [ 24%]
+tests/test_cleaner.py::test_t09_duplicate_time_stamps PASSED             [ 25%]
+tests/test_cleaner.py::test_t10_possible_range[-20.0-0] PASSED           [ 27%]
+tests/test_cleaner.py::test_t10_possible_range[200.0-0] PASSED           [ 28%]
+tests/test_cleaner.py::test_t10_possible_range[-20.1-1] PASSED           [ 29%]
+tests/test_cleaner.py::test_t10_possible_range[200.1-1] PASSED           [ 30%]
+tests/test_cleaner.py::test_t10_possible_range[-999.0-1] PASSED          [ 32%]
+tests/test_cleaner.py::test_t11_short_gap_is_interpolated PASSED         [ 33%]
+tests/test_cleaner.py::test_t12_gap_limit[5-5] PASSED                    [ 34%]
+tests/test_cleaner.py::test_t12_gap_limit[6-0] PASSED                    [ 35%]
+tests/test_cleaner.py::test_t13_gaps_at_the_ends_stay_empty PASSED       [ 37%]
+tests/test_cleaner.py::test_t14_rows_out_of_order PASSED                 [ 38%]
+tests/test_config.py::test_t24_limits_survive_save_and_load PASSED       [ 39%]
+tests/test_config.py::test_t25_invalid_limits[80.0-80.0] PASSED          [ 40%]
+tests/test_config.py::test_t25_invalid_limits[90.0-80.0] PASSED          [ 41%]
+tests/test_config.py::test_t25_invalid_limits[0-80.0] PASSED             [ 43%]
+tests/test_config.py::test_t25_invalid_limits[-5.0-80.0] PASSED          [ 44%]
+tests/test_config.py::test_t25_invalid_limits[nan-80.0] PASSED           [ 45%]
+tests/test_config.py::test_t25_invalid_limits[70.0-inf] PASSED           [ 46%]
+tests/test_config.py::test_t25_invalid_limits[70-80.0] PASSED            [ 48%]
+tests/test_config.py::test_t25_invalid_limits[True-80.0] PASSED          [ 49%]
+tests/test_config.py::test_t26_rated_current_belongs_to_one_motor PASSED [ 50%]
+tests/test_config.py::test_t27_invalid_file[not json] PASSED             [ 51%]
+tests/test_config.py::test_t27_invalid_file[[]] PASSED                   [ 53%]
+tests/test_config.py::test_t27_invalid_file[{"limits": {"temperature": {"warning": 70}}}] PASSED [ 54%]
+tests/test_config.py::test_t27_invalid_file[{"limits": {"pressure": {"warning": 1, "alarm": 2}}}] PASSED [ 55%]
+tests/test_config.py::test_t27_invalid_file[{"min_consecutive": 0}] PASSED [ 56%]
+tests/test_config.py::test_t27_invalid_file[{"rated_currents": {"M06": "twelve"}}] PASSED [ 58%]
+tests/test_config.py::test_t28_missing_file PASSED                       [ 59%]
+tests/test_reader.py::test_t01_reads_two_motors PASSED                   [ 60%]
+tests/test_reader.py::test_t02_missing_file PASSED                       [ 61%]
+tests/test_reader.py::test_t03_missing_column PASSED                     [ 62%]
+tests/test_reader.py::test_t04_file_without_data[] PASSED                [ 64%]
+tests/test_reader.py::test_t04_file_without_data[timestamp,motor_id,temperature_c,vibration_mm_s,current_a\n] PASSED [ 65%]
+tests/test_reader.py::test_t05_bad_rows_are_skipped PASSED               [ 66%]
+tests/test_reader.py::test_t06_binary_file PASSED                        [ 67%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[] PASSED       [ 69%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[ERR] PASSED    [ 70%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[nan] PASSED    [ 71%]
+tests/test_reader.py::test_t07_text_that_is_not_a_reading[inf] PASSED    [ 72%]
+tests/test_system.py::test_t29_all_report_files_are_written PASSED       [ 74%]
+tests/test_system.py::test_t30_csv_report_matches_the_results PASSED     [ 75%]
+tests/test_system.py::test_t31_motor_id_cannot_leave_the_report_folder PASSED [ 76%]
+tests/test_system.py::test_t32_one_motor_in_two_files PASSED             [ 77%]
+tests/test_system.py::test_t33_sample_shift_gives_expected_status PASSED [ 79%]
+tests/test_system.py::test_t34_source_file_is_not_changed PASSED         [ 80%]
+tests/test_system.py::test_t35_events_are_logged PASSED                  [ 81%]
+tests/test_system.py::test_t36_one_week_in_under_two_seconds PASSED      [ 82%]
+tests/test_system.py::test_t37_analysis_in_two_menu_choices PASSED       [ 83%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers0-number from 0 to 6] PASSED [ 85%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers1-Choose a data file first] PASSED [ 86%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers2-Files not changed] PASSED [ 87%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers3-is not a number] PASSED [ 88%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers4-below the alarm limit] PASSED [ 90%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers5-unknown sensor] PASSED [ 91%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers6-no column] PASSED [ 92%]
+tests/test_system.py::test_t38_wrong_input_does_not_stop_the_menu[answers7-is empty] PASSED [ 93%]
+tests/test_system.py::test_t39_changed_limit_changes_the_result PASSED   [ 95%]
+tests/test_system.py::test_t40_saved_limits_are_loaded_again PASSED      [ 96%]
+tests/test_system.py::test_t41_wrong_file_on_the_command_line PASSED     [ 97%]
+tests/test_system.py::test_t42_no_estimate_far_beyond_the_data PASSED    [ 98%]
+tests/test_system.py::test_t43_time_zone_in_one_file_only PASSED         [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.13-final-0 _______________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+motor_monitor\__init__.py        1      0   100%
+motor_monitor\__main__.py        3      3     0%
+motor_monitor\analyser.py       57      0   100%
+motor_monitor\cleaner.py        51      0   100%
+motor_monitor\cli.py           109      4    96%
+motor_monitor\config.py         65      0   100%
+motor_monitor\log_setup.py      15      0   100%
+motor_monitor\models.py         49      0   100%
+motor_monitor\monitor.py        31      0   100%
+motor_monitor\reader.py         49      0   100%
+motor_monitor\reports.py       109      1    99%
+motor_monitor\sensors.py        34      0   100%
+------------------------------------------------
+TOTAL                          573      8    99%
+============================= 81 passed in 12.48s =============================

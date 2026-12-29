@@ -1,0 +1,14 @@
+flowchart TD
+    S([Readings of one motor]) --> D[Keep first reading for<br/>each time stamp]
+    D --> O[Sort by time]
+    O --> N[Next sensor]
+    N --> I{Next value}
+    I -- "None" --> M[Count as missing] --> I
+    I -- "outside range" --> X[Set to None,<br/>count and log] --> I
+    I -- "in range" --> I
+    I -- "no more" --> G{Next gap}
+    G -- "up to max_gap long" --> F[Fill by linear<br/>interpolation] --> G
+    G -- "longer, or at an end" --> K[Leave empty] --> G
+    G -- "no more" --> Q{More sensors?}
+    Q -- Yes --> N
+    Q -- No --> E([Cleaned readings and summary])

@@ -1,0 +1,23 @@
+flowchart LR
+    cli["cli<br/>(user interface)"]
+    monitor
+    subgraph P [Processing]
+        reader
+        cleaner
+        analyser
+    end
+    subgraph O [Output]
+        reports
+        log_setup
+    end
+    subgraph S [Shared]
+        sensors
+        models
+    end
+    config
+    cli --> monitor
+    cli --> O
+    cli --> config
+    monitor --> P
+    P --> S
+    O --> S

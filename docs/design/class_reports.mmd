@@ -1,0 +1,19 @@
+classDiagram
+    direction TB
+    class ReportWriter {
+        <<abstract>>
+        +folder
+        +write(results, config)* list
+    }
+    class TextReportWriter {
+        +write() summary.txt
+    }
+    class CsvReportWriter {
+        +write() summary.csv
+    }
+    class ChartReportWriter {
+        +write() PNG charts
+    }
+    ReportWriter <|-- TextReportWriter
+    ReportWriter <|-- CsvReportWriter
+    ReportWriter <|-- ChartReportWriter

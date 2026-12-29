@@ -1,0 +1,11 @@
+flowchart TD
+    S([Start]) --> L[Load limits from JSON]
+    L --> Q{Files given<br/>on command<br/>line?}
+    Q -- Yes --> A1[[Analyse and report]] --> E([End])
+    Q -- No --> MENU[/Show menu,<br/>get choice/]
+    MENU --> C{Choice}
+    C -- 1 --> X1[Choose files] --> MENU
+    C -- "2, 3, 4" --> X2[Show or<br/>change limits] --> MENU
+    C -- 5 --> X5[[Analyse and report]] --> MENU
+    C -- 6 --> X6[Save limits] --> MENU
+    C -- 0 --> E

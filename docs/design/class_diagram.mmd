@@ -1,0 +1,81 @@
+classDiagram
+    direction TB
+    class Menu {
+        -config
+        -files
+        +run()
+        +choose_files()
+        +change_limit()
+        +analyse()
+        +save_limits()
+    }
+    class ConditionMonitor {
+        +config
+        -_reader
+        +analyse_files(paths) list
+        +analyse_motor(motor_id, readings) MotorResult
+    }
+    class CsvReader {
+        +REQUIRED
+        +read(path) dict
+        -_convert(row) Reading
+    }
+    class DataCleaner {
+        +max_gap
+        +clean(readings) tuple
+        -_remove_duplicates()
+        -_remove_impossible()
+        -_fill_gaps()
+    }
+    class MonitorConfig {
+        +limits
+        +rated_currents
+        +min_consecutive
+        +max_gap
+        +set_limit(name, warning, alarm)
+        +limit_for(name, motor_id) Limit
+        +save(path)
+        +load(path)$ MonitorConfig
+    }
+    class Limit {
+        +warning
+        +alarm
+    }
+    class Sensor {
+        <<abstract>>
+        +name
+        +column
+        +unit
+        +valid_range*
+        +parse(text) float
+        +is_impossible(value) bool
+    }
+    class ReportWriter {
+        <<abstract>>
+        +folder
+        +write(results, config)* list
+    }
+    class MotorResult {
+        +motor_id
+        +readings
+        +cleaning
+        +sensors
+        +status Status
+    }
+    Menu --> ConditionMonitor : uses
+    Menu --> ReportWriter : uses
+    Menu o-- MonitorConfig
+    ConditionMonitor *-- CsvReader
+    ConditionMonitor ..> DataCleaner : creates
+    ConditionMonitor o-- MonitorConfig
+    ConditionMonitor ..> MotorResult : creates
+    MonitorConfig *-- Limit
+    CsvReader ..> Sensor
+    DataCleaner ..> Sensor
+    ReportWriter ..> MotorResult : reads
+    Sensor <|-- TemperatureSensor
+    Sensor <|-- VibrationSensor
+    Sensor <|-- CurrentSensor
+    ReportWriter <|-- TextReportWriter
+    ReportWriter <|-- CsvReportWriter
+    ReportWriter <|-- ChartReportWriter

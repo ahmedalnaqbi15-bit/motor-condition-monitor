@@ -1,0 +1,11 @@
+flowchart TD
+    F[/Read CSV files/] --> V{Files<br/>usable?}
+    V -- No --> P[/Log and show problem/] --> Z([Return])
+    V -- Yes --> N[Next motor]
+    N --> K[[Clean readings]]
+    K --> A[[Classify each sensor]]
+    A --> G[Log events and status]
+    G --> H{More<br/>motors?}
+    H -- Yes --> N
+    H -- No --> R[/Write text, CSV and charts/]
+    R --> Z

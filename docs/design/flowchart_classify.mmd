@@ -1,0 +1,12 @@
+flowchart TD
+    S([Points of one sensor]) --> Z{Any points?}
+    Z -- No --> W0([WARNING: no data])
+    Z -- Yes --> A[Find runs above<br/>alarm limit]
+    A --> B{"Any run of at least<br/>min_consecutive?"}
+    B -- Yes --> AL([ALARM])
+    B -- No --> C{Any shorter run?}
+    C -- Yes --> W1([WARNING: spike])
+    C -- No --> D[Find runs above<br/>warning limit]
+    D --> F{"Any run of at least<br/>min_consecutive?"}
+    F -- Yes --> W2([WARNING])
+    F -- No --> N([NORMAL])
