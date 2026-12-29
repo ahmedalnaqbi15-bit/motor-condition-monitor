@@ -1,0 +1,21 @@
+{
+    "limits": {
+        "temperature": {
+            "warning": 70.0,
+            "alarm": 80.0
+        },
+        "vibration": {
+            "warning": 4.5,
+            "alarm": 7.1
+        },
+        "current": {
+            "warning": 7.2,
+            "alarm": 8.0
+        }
+    },
+    "rated_currents": {
+        "M06": 12.0
+    },
+    "min_consecutive": 3,
+    "max_gap": 5
+}
